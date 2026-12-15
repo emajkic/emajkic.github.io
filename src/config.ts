@@ -73,14 +73,32 @@ export const siteConfig = {
       slug: "zipline-experience",
       company: "Zipline",
       location: "San Francisco, CA",
-      position: "Hardware Test Intern",
+      position: "Hardware Test Intern - Avionics Team",
       dateRange: "Sept 2026 - Dec 2026",
       description: "[WIP]",
       img1_1: "/zip1.jpeg",
       img1_2: "/zip2.jpeg",
       img1_3: "/zip3.jpeg",
     },
+
     {
+      slug: "lunr-experience",
+      company: "LUNR Aerospace Corp.",
+      location: "Toronto, ON",
+      position: "Engineering Intern - Avionics and Controls",
+      dateRange: "May 2026 - Aug 2026",
+      description: "Designed and implemented thrust vector control system for 5-engine liquid propellant rocket, including quaternion attitude estimation, Python/Simulink PID control, and mechanical testing. Set up LabVIEW DAQ system to monitor rocket engines during first-ever hot-fire tests.",
+      img1_1: "/lunr4.png",
+      img1_2: "/lunr1.png",
+      img1_3: "/lunr2.png",
+      bullets: [
+        "b1",
+        "b2",
+        "b3",
+      ],
+    },
+
+        {
       slug: "triumf-experience",
       company: "TRIUMF Particle Accelerator",
       location: "Vancouver, BC",
@@ -101,28 +119,11 @@ export const siteConfig = {
     },
     
     {
-      slug: "lunr-experience",
-      company: "LUNR Aerospace Corp.",
-      location: "Toronto, ON",
-      position: "Engineering Intern - Avionics and Controls",
-      dateRange: "May 2026 - Present",
-      description: "Designed and implemented thrust vector control system for 5-engine liquid propellant rocket, including quaternion attitude estimation, Python/Simulink PID control, and mechanical testing. Set up LabVIEW DAQ system to monitor rocket engines during first-ever hot-fire tests.",
-      img1_1: "/lunr4.png",
-      img1_2: "/lunr1.png",
-      img1_3: "/lunr2.png",
-      bullets: [
-        "b1",
-        "b2",
-        "b3",
-      ],
-    },
-    
-    {
       slug: "ubc-rocket",
       company: "UBC Rocket",
       location: "Vancouver, BC",
       position: "Hardware Engineer - Avionics Subteam",
-      dateRange: "Jan 2026 - Present",
+      dateRange: "Jan 2026 - May 2026",
       description: "Developed and tested hardware, firmware, and embedded systems for single-stage 30km altitude competition rocket.",
       img1_1: "/rocket1.jpeg",
       img1_2: "/rocket2.jpeg",
