@@ -9,7 +9,11 @@ import { siteConfig } from "../config";
 >
   <div
     class="absolute inset-0 -z-10"
-    style={`background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.88) 65%, white 100%), radial-gradient(ellipse 800px 1200px at 0% 0%, ${siteConfig.accentColor}40 0%, ${siteConfig.accentColor}25 20%, ${siteConfig.accentColor}10 40%, rgba(255, 255, 255, 0.3) 70%, rgba(255, 255, 255, 0.8) 90%, white 100%), url('/Mandelbrot.jpg'); background-size: cover, auto, cover; background-position: center, left top, center;`}
+    style="background-image: url('/Mandelbrot.jpg'); background-size: cover; background-position: center; opacity: 0.16;"
+  ></div>
+  <div
+    class="absolute inset-0 -z-10"
+    style={`background: linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.52) 70%, white 100%), radial-gradient(ellipse 800px 1200px at 0% 0%, ${siteConfig.accentColor}40 0%, ${siteConfig.accentColor}25 20%, ${siteConfig.accentColor}10 40%, rgba(255, 255, 255, 0.3) 70%, rgba(255, 255, 255, 0.8) 90%, white 100%)`}
   ></div>
 
   <svg
