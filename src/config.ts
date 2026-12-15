@@ -133,22 +133,6 @@ export const siteConfig = {
         "Designed and assembled a vacuum system for PUMA testing",
       ],
     },
-    {
-      slug: "opbots-experience",
-      company: "UBC Open Robotics Design Team",
-      location: "Vancouver, BC",
-      position: "Software Engineer - Navigation Subteam",
-      dateRange: "Sept 2023 - May 2025",
-      description: "Developed ROS-based autonomous navigation in Python for international RoboCup@Home competition service robot.",
-      img1_1: "/ros2.jpg",
-      img1_2: "/ros1.png",
-      img1_3: "/ros3.png",
-      bullets: [
-        "Developed Python scripts to program autonomous navigation of service robot for international RoboCup@Home competition",
-        "Worked with ROS (Robot Operating System) in Linux Ubuntu 20.04 distribution",
-        "Collaborated with large student team to achieve project goals",
-      ],
-    }, 
   ],
   education: [
     {
