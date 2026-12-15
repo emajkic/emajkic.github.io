@@ -70,6 +70,17 @@ export const siteConfig = {
   ],
   experience: [
     {
+      slug: "zipline-experience",
+      company: "Zipline",
+      location: "San Francisco, CA",
+      position: "Hardware Test Intern",
+      dateRange: "Sept 2026 - Dec 2026",
+      description: "[WIP]",
+      img1_1: "/cover_img.jpg",
+      img1_2: "/cover_img.jpg",
+      img1_3: "/cover_img.jpg",
+    },
+    {
       slug: "triumf-experience",
       company: "TRIUMF Particle Accelerator",
       location: "Vancouver, BC",
