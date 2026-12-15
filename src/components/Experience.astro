@@ -40,13 +40,21 @@ const orderedExperience = siteConfig.experience
 
         {/* Right column */}
         <div class="lg:col-span-8">
-          <div class="space-y-8">
+          <div class="relative space-y-8 pl-6 sm:pl-8">
+            <div
+              aria-hidden="true"
+              class="absolute left-[7px] sm:left-[11px] top-0 bottom-0 w-px bg-gray-300"
+            />
             {orderedExperience.map((exp) => (
               <a
                 href={experiencePageMap[exp.slug]}
                 key={exp.slug}
                 class="group relative block"
               >
+                <span
+                  aria-hidden="true"
+                  class="absolute -left-[23px] sm:-left-[27px] top-8 size-3 rounded-full border-2 border-gray-400 bg-white"
+                />
                 <div class="relative p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1">
                   <div class="space-y-4">
                     {/* Title */}
