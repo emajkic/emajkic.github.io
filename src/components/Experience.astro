@@ -204,6 +204,7 @@ const orderedExperience = siteConfig.experience.slice().sort(
 
       let activeIndex = 0;
       let autoAdvance: number | undefined;
+      let isVisible = false;
 
       function updateSlides() {
         const slideWidth = slides[0].offsetWidth;
@@ -236,7 +237,12 @@ const orderedExperience = siteConfig.experience.slice().sort(
 
       function startAutoAdvance() {
         stopAutoAdvance();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (
+          !isVisible ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          return;
+        }
         autoAdvance = window.setInterval(() => showSlide(activeIndex + 1, false), 5000);
       }
 
@@ -259,6 +265,20 @@ const orderedExperience = siteConfig.experience.slice().sort(
       window.addEventListener("resize", updateSlides);
 
       updateSlides();
-      startAutoAdvance();
+
+      if ("IntersectionObserver" in window) {
+        const visibilityObserver = new IntersectionObserver(
+          ([entry]) => {
+            isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+            if (isVisible) startAutoAdvance();
+            else stopAutoAdvance();
+          },
+          { threshold: 0.15 }
+        );
+        visibilityObserver.observe(carousel);
+      } else {
+        isVisible = true;
+        startAutoAdvance();
+      }
     });
 </script>
