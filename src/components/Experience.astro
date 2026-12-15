@@ -55,6 +55,11 @@ const orderedExperience = siteConfig.experience
                   aria-hidden="true"
                   class="absolute -left-[23px] sm:-left-[27px] top-8 size-3 rounded-full border-2 border-gray-400 bg-white"
                 />
+                {exp.dateRange && (
+                  <span class="absolute right-[calc(100%+12px)] top-8 hidden whitespace-nowrap text-xs font-normal text-gray-500 xl:block">
+                    {exp.dateRange}
+                  </span>
+                )}
                 <div class="relative p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1">
                   <div class="space-y-4">
                     {/* Title */}
@@ -66,6 +71,11 @@ const orderedExperience = siteConfig.experience
                         <span class="text-sm italic font-normal text-gray-500 mt-1">
                           {exp.location}
                         </span>
+                        {exp.dateRange && (
+                          <span class="ml-auto whitespace-nowrap text-xs font-normal text-gray-500 mt-1 xl:hidden">
+                            {exp.dateRange}
+                          </span>
+                        )}
                       </div>
                       <p class="text-base sm:text-xl mt-1">
                         {exp.position}
