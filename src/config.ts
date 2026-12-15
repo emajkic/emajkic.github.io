@@ -76,9 +76,9 @@ export const siteConfig = {
       position: "Hardware Test Intern",
       dateRange: "Sept 2026 - Dec 2026",
       description: "[WIP]",
-      img1_1: "/cover_img.jpg",
-      img1_2: "/cover_img.jpg",
-      img1_3: "/cover_img.jpg",
+      img1_1: "/fpga1.jpeg",
+      img1_2: "/rocket4.png",
+      img1_3: "/sim1.png",
     },
     {
       slug: "triumf-experience",
