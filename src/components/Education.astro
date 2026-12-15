@@ -26,21 +26,23 @@ const hasEducation = siteConfig.education && siteConfig.education.length > 0;
             <div class="space-y-8">
               {siteConfig.education.slice(0, 1).map((edu) => (
                 <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 sm:p-5 md:p-6 hover:shadow-md transition-shadow duration-300">
-                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                    <div>
+                  <div class="mb-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between">
                       <h3 class="text-lg sm:text-xl font-semibold text-gray-900">
                         The University of British Columbia - Bachelor of Applied Science
                       </h3>
+                      <span class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-0">
+                        {edu.dateRange}
+                      </span>
+                    </div>
+                    <div class="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
                       <p class="text-base sm:text-lg">
                         Major in Engineering Physics, Minor in Honours Math
                       </p>
-                      <p class="mt-1 text-sm sm:text-base font-semibold text-gray-900">
+                      <p class="whitespace-nowrap text-right text-sm sm:text-base font-semibold text-gray-900">
                         90% GPA
                       </p>
                     </div>
-                    <span class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-0">
-                      {edu.dateRange}
-                    </span>
                   </div>
 
                   <p class="text-base sm:text-lg italic mb-2">
