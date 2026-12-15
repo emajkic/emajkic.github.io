@@ -3,7 +3,6 @@ import { siteConfig } from "../config";
 
 const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
 
-// map slugs → real pages
 const experiencePageMap = {
   "zipline-experience": "/experiences/zipline",
   "lunr-experience": "/experiences/lunr",
@@ -27,7 +26,6 @@ const orderedExperience = siteConfig.experience
   <section id="experience" class="p-8 sm:p-12 md:p-16 lg:p-24">
     <div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-        {/* Left column */}
         <div class="lg:col-span-4">
           <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold text-gray-900 latex-serif">
             Experience
@@ -38,90 +36,215 @@ const orderedExperience = siteConfig.experience
           />
         </div>
 
-        {/* Right column */}
         <div class="lg:col-span-8">
-          <div class="relative space-y-8 pl-6 sm:pl-8">
-            <div
-              aria-hidden="true"
-              class="absolute left-[7px] sm:left-[11px] top-0 bottom-0 w-px bg-gray-300"
-            />
-            {orderedExperience.map((exp) => (
-              <a
-                href={experiencePageMap[exp.slug]}
-                key={exp.slug}
-                class="group relative block"
-              >
-                <span
-                  aria-hidden="true"
-                  class="absolute -left-[23px] sm:-left-[27px] top-8 size-3 rounded-full border-2 border-gray-400 bg-white"
-                />
-                {exp.dateRange && (
-                  <span class="absolute right-[calc(100%+40px)] top-8 hidden whitespace-nowrap text-xs font-normal text-gray-500 2xl:block">
-                    {exp.dateRange}
-                  </span>
-                )}
-                <div class="relative p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1">
-                  <div class="space-y-4">
-                    {/* Title */}
-                    <div>
-                      <div class="flex flex-wrap items-baseline gap-3">
-                        <h3 class="text-xl sm:text-xl font-bold text-black mt-1">
-                          {exp.company}
-                        </h3>
-                        <span class="text-sm italic font-normal text-gray-500 mt-1">
-                          {exp.location}
-                        </span>
-                        {exp.dateRange && (
-                          <span class="ml-auto whitespace-nowrap text-xs font-normal text-gray-500 mt-1 2xl:hidden">
-                            {exp.dateRange}
-                          </span>
+          <div
+            data-experience-carousel
+            role="region"
+            aria-label="Experience carousel"
+            aria-roledescription="carousel"
+          >
+            <div class="grid grid-cols-1 w-full overflow-hidden">
+              {orderedExperience.map((exp, index) => (
+                <div
+                  data-carousel-slide
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${orderedExperience.length}: ${exp.company}`}
+                  aria-hidden={index === 0 ? "false" : "true"}
+                  inert={index !== 0}
+                  class="col-start-1 row-start-1 w-[82%] sm:w-[80%] xl:w-[76%] justify-self-center transition-[transform,opacity] duration-700 ease-in-out motion-reduce:transition-none"
+                  style={`opacity: ${index === 0 ? 1 : 0}; transform: translateX(0) scale(${index === 0 ? 1 : 0.96});`}
+                >
+                  <a
+                    href={experiencePageMap[exp.slug]}
+                    class="group relative block h-full"
+                  >
+                    <div class="relative h-full p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1">
+                      <div class="space-y-4">
+                        <div>
+                          <div class="flex flex-wrap items-baseline gap-3">
+                            <h3 class="text-xl sm:text-xl font-bold text-black mt-1">
+                              {exp.company}
+                            </h3>
+                            <span class="text-sm italic font-normal text-gray-500 mt-1">
+                              {exp.location}
+                            </span>
+                            {exp.dateRange && (
+                              <span class="ml-auto whitespace-nowrap text-xs font-normal text-gray-500 mt-1">
+                                {exp.dateRange}
+                              </span>
+                            )}
+                          </div>
+                          <p class="text-base sm:text-xl mt-1">
+                            {exp.position}
+                          </p>
+                        </div>
+
+                        {exp.description && (
+                          <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+                            {exp.description}
+                            <span class="ml-2 inline-flex items-center gap-1 text-sm font-medium text-gray-700 group-hover:underline">
+                              Click for more →
+                            </span>
+                          </p>
                         )}
+
+                        <div class="grid grid-cols-3 gap-4">
+                          {exp.img1_1 && (
+                            <img
+                              src={exp.img1_1}
+                              alt="Experience photo"
+                              class="w-full aspect-square object-cover rounded-md shadow-lg"
+                            />
+                          )}
+                          {exp.img1_2 && (
+                            <img
+                              src={exp.img1_2}
+                              alt="Experience photo"
+                              class="w-full aspect-square object-cover rounded-md shadow-lg"
+                            />
+                          )}
+                          {exp.img1_3 && (
+                            <img
+                              src={exp.img1_3}
+                              alt="Experience photo"
+                              class="w-full aspect-square object-cover rounded-md shadow-lg"
+                            />
+                          )}
+                        </div>
                       </div>
-                      <p class="text-base sm:text-xl mt-1">
-                        {exp.position}
-                      </p>
                     </div>
-
-                    {exp.description && (
-                      <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
-                        {exp.description}
-                        <span class="ml-2 inline-flex items-center gap-1 text-sm font-medium text-gray-700 group-hover:underline">
-                          Click for more →
-                        </span>
-                      </p>
-                    )}
-
-                    {/* Images */}
-                    <div class="grid grid-cols-3 gap-4">
-                      {exp.img1_1 && (
-                        <img
-                          src={exp.img1_1}
-                          alt="Experience photo"
-                          class="w-full aspect-square object-cover rounded-md shadow-lg"
-                        />
-                      )}
-                      {exp.img1_2 && (
-                        <img
-                          src={exp.img1_2}
-                          alt="Experience photo"
-                          class="w-full aspect-square object-cover rounded-md shadow-lg"
-                        />
-                      )}
-                      {exp.img1_3 && (
-                        <img
-                          src={exp.img1_3}
-                          alt="Experience photo"
-                          class="w-full aspect-square object-cover rounded-md shadow-lg"
-                        />
-                      )}
-                    </div>
-                  </div>
+                  </a>
                 </div>
-              </a>
-            ))}
+              ))}
+            </div>
+
+            <div class="mt-5 flex items-center justify-center gap-5">
+              <button
+                type="button"
+                data-carousel-previous
+                aria-label="Previous experience"
+                class="inline-flex size-10 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 transition-colors hover:bg-gray-100"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <span
+                data-carousel-count
+                class="min-w-12 text-center text-sm text-gray-500"
+                aria-hidden="true"
+              >
+                1 / {orderedExperience.length}
+              </span>
+              <button
+                type="button"
+                data-carousel-next
+                aria-label="Next experience"
+                class="inline-flex size-10 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 transition-colors hover:bg-gray-100"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 )}
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-experience-carousel]")
+    .forEach((carousel) => {
+      const stage = carousel.querySelector<HTMLElement>(".grid");
+      const slides = Array.from(
+        carousel.querySelectorAll<HTMLElement>("[data-carousel-slide]")
+      );
+      const previousButton =
+        carousel.querySelector<HTMLButtonElement>("[data-carousel-previous]");
+      const nextButton =
+        carousel.querySelector<HTMLButtonElement>("[data-carousel-next]");
+      const count = carousel.querySelector<HTMLElement>("[data-carousel-count]");
+
+      if (!stage || slides.length < 2) return;
+
+      let activeIndex = 0;
+      let autoAdvance: number | undefined;
+
+      function updateSlides() {
+        const slideWidth = slides[0].offsetWidth;
+        const step = slideWidth + 16;
+
+        slides.forEach((slide, index) => {
+          let offset = index - activeIndex;
+          if (offset > slides.length / 2) offset -= slides.length;
+          if (offset < -slides.length / 2) offset += slides.length;
+
+          const distance = Math.abs(offset);
+          slide.style.transform = `translateX(${offset * step}px) scale(${distance === 0 ? 1 : 0.96})`;
+          slide.style.opacity = distance === 0 ? "1" : distance === 1 ? "0.35" : "0";
+          slide.style.zIndex = distance === 0 ? "2" : "1";
+          slide.style.pointerEvents = distance === 0 ? "auto" : "none";
+          slide.setAttribute("aria-hidden", String(distance !== 0));
+          slide.inert = distance !== 0;
+        });
+
+        if (count) count.textContent = `${activeIndex + 1} / ${slides.length}`;
+      }
+
+      function stopAutoAdvance() {
+        if (autoAdvance !== undefined) {
+          window.clearInterval(autoAdvance);
+          autoAdvance = undefined;
+        }
+      }
+
+      function startAutoAdvance() {
+        stopAutoAdvance();
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        autoAdvance = window.setInterval(() => showSlide(activeIndex + 1, false), 3000);
+      }
+
+      function showSlide(index: number, resetTimer = true) {
+        activeIndex = (index + slides.length) % slides.length;
+        updateSlides();
+        if (resetTimer) startAutoAdvance();
+      }
+
+      previousButton?.addEventListener("click", () => showSlide(activeIndex - 1));
+      nextButton?.addEventListener("click", () => showSlide(activeIndex + 1));
+      carousel.addEventListener("pointerenter", stopAutoAdvance);
+      carousel.addEventListener("pointerleave", startAutoAdvance);
+      carousel.addEventListener("focusin", stopAutoAdvance);
+      carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget as Node | null)) {
+          startAutoAdvance();
+        }
+      });
+      window.addEventListener("resize", updateSlides);
+
+      updateSlides();
+      startAutoAdvance();
+    });
+</script>
