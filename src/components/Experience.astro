@@ -10,6 +10,13 @@ const experiencePageMap = {
   "ubc-rocket": "/experiences/rocket",
 };
 
+const experienceLogoMap = {
+  "zipline-experience": "/logo_zipline.png",
+  "lunr-experience": "/logo_lunr.png",
+  "triumf-experience": "/logo_triumf.png",
+  "ubc-rocket": "/logo_ubcrocket.png",
+};
+
 const monthNumbers: Record<string, number> = {
   jan: 0,
   feb: 1,
@@ -77,22 +84,31 @@ const orderedExperience = siteConfig.experience.slice().sort(
                 <div class="relative h-full p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1">
                   <div class="space-y-4">
                     <div>
-                      <div class="flex flex-wrap items-baseline gap-3">
-                        <h3 class="text-xl sm:text-xl font-bold text-black mt-1">
-                          {exp.company}
-                        </h3>
-                        <span class="text-sm italic font-normal text-gray-500 mt-1">
-                          {exp.location}
-                        </span>
-                        {exp.dateRange && (
-                          <span class="ml-auto whitespace-nowrap text-xs font-normal text-gray-500 mt-1">
-                            {exp.dateRange}
-                          </span>
-                        )}
+                      <div class="flex items-center gap-3">
+                        <img
+                          src={experienceLogoMap[exp.slug]}
+                          alt=""
+                          class="size-12 shrink-0 object-contain sm:size-14"
+                        />
+                        <div class="min-w-0 flex-1">
+                          <div class="flex flex-wrap items-baseline gap-3">
+                            <h3 class="text-xl sm:text-xl font-bold text-black mt-1">
+                              {exp.company}
+                            </h3>
+                            <span class="text-sm italic font-normal text-gray-500 mt-1">
+                              {exp.location}
+                            </span>
+                            {exp.dateRange && (
+                              <span class="ml-auto whitespace-nowrap text-xs font-normal text-gray-500 mt-1">
+                                {exp.dateRange}
+                              </span>
+                            )}
+                          </div>
+                          <p class="text-base sm:text-xl mt-1">
+                            {exp.position}
+                          </p>
+                        </div>
                       </div>
-                      <p class="text-base sm:text-xl mt-1">
-                        {exp.position}
-                      </p>
                     </div>
 
                     {exp.description && (
