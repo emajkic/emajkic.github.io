@@ -17,32 +17,6 @@ const experienceLogoMap = {
   "ubc-rocket": "/logo_ubcrocket.png",
 };
 
-const monthNumbers: Record<string, number> = {
-  jan: 0,
-  feb: 1,
-  mar: 2,
-  apr: 3,
-  may: 4,
-  jun: 5,
-  jul: 6,
-  aug: 7,
-  sep: 8,
-  oct: 9,
-  nov: 10,
-  dec: 11,
-};
-
-function getStartDate(dateRange: string | undefined) {
-  const match = dateRange?.match(/^([a-z]+)\s+(\d{4})/i);
-  if (!match) return 0;
-
-  const month = monthNumbers[match[1].slice(0, 3).toLowerCase()];
-  return month === undefined ? 0 : Number(match[2]) * 12 + month;
-}
-
-const orderedExperience = siteConfig.experience.slice().sort(
-  (a, b) => getStartDate(b.dateRange) - getStartDate(a.dateRange)
-);
 ---
 
 {hasExperience && (
@@ -66,12 +40,12 @@ const orderedExperience = siteConfig.experience.slice().sort(
         class="mx-auto w-full max-w-6xl"
       >
         <div class="grid grid-cols-1 w-full overflow-hidden">
-          {orderedExperience.map((exp, index) => (
+          {siteConfig.experience.map((exp, index) => (
             <div
               data-carousel-slide
               role="group"
               aria-roledescription="slide"
-              aria-label={`${index + 1} of ${orderedExperience.length}: ${exp.company}`}
+              aria-label={`${index + 1} of ${siteConfig.experience.length}: ${exp.company}`}
               aria-hidden={index === 0 ? "false" : "true"}
               inert={index !== 0}
               class="col-start-1 row-start-1 w-[86%] sm:w-[82%] xl:w-[78%] max-w-[1080px] justify-self-center transition-[transform,opacity] duration-700 ease-in-out motion-reduce:transition-none"
@@ -175,7 +149,7 @@ const orderedExperience = siteConfig.experience.slice().sort(
             class="min-w-12 text-center text-sm text-gray-500"
             aria-hidden="true"
           >
-            1 / {orderedExperience.length}
+            1 / {siteConfig.experience.length}
           </span>
           <button
             type="button"

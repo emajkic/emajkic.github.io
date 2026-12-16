@@ -75,10 +75,30 @@ export const siteConfig = {
       location: "San Francisco, CA",
       position: "Hardware Test Intern - Avionics Team",
       dateRange: "Sept 2026 - Dec 2026",
-      description: "Led avionics hardware reliability test campaigns and developed automated test systems using Python, C++, time-series analysis, and performance optimization techniques.",
+      description: "Led avionics hardware reliability test campaigns and developed automated test systems using Python, C++, time-series analysis, and performance optimization techniques for autonomous drone delivery.",
       img1_1: "/zip1.jpeg",
       img1_2: "/zip2.jpeg",
       img1_3: "/zip3.jpeg",
+    },
+
+    {
+      slug: "triumf-experience",
+      company: "TRIUMF Particle Accelerator",
+      location: "Vancouver, BC",
+      position: "Research Assistant - PIONEER Experiment",
+      dateRange: "Jan 2025 - May 2025",
+      description: "Worked with purity monitor assembly for rare pion decay experiment (PIONEER). Modelled precise electron drift trajectories using physics software; designed and built a vacuum system for first-ever calibration data collection runs.",
+      pdf1: "/final_poster.pdf",
+      pdf2: "/final_report.pdf",
+      img1_1: "/sim2.png",
+      img1_2: "/sim1.png",
+      img1_3: "/sim3.jpg",
+      link_video: "https://www.youtube.com/watch?v=ad_hZ0_KblQ&t=360s",
+      bullets: [
+        "Worked on Purity Monitor Assembly (PUMA) instrument for a rare pion decay experiment (PIONEER)",
+        "Developed physics simulations of particle behaviour in PUMA",
+        "Designed and assembled a vacuum system for PUMA testing",
+      ],
     },
 
     {
@@ -98,26 +118,6 @@ export const siteConfig = {
       ],
     },
 
-        {
-      slug: "triumf-experience",
-      company: "TRIUMF Particle Accelerator",
-      location: "Vancouver, BC",
-      position: "Research Assistant - PIONEER Experiment",
-      dateRange: "Jan 2025 - May 2025",
-      description: "Worked with purity monitor assembly for rare pion decay experiment (PIONEER). Modelled precise electron drift trajectories using physics software; designed and built a vacuum system for first-ever calibration data collection runs.",
-      pdf1: "/final_poster.pdf",
-      pdf2: "/final_report.pdf",
-      img1_1: "/sim2.png",
-      img1_2: "/sim1.png",
-      img1_3: "/sim3.jpg",
-      link_video: "https://www.youtube.com/watch?v=ad_hZ0_KblQ&t=360s",
-      bullets: [
-        "Worked on Purity Monitor Assembly (PUMA) instrument for a rare pion decay experiment (PIONEER)",
-        "Developed physics simulations of particle behaviour in PUMA",
-        "Designed and assembled a vacuum system for PUMA testing",
-      ],
-    },
-    
     {
       slug: "ubc-rocket",
       company: "UBC Rocket",
