@@ -75,7 +75,7 @@ export const siteConfig = {
       location: "San Francisco, CA",
       position: "Hardware Test Intern - Avionics Team",
       dateRange: "Sept 2026 - Dec 2026",
-      description: "Led avionics hardware reliability test campaigns and developed automated test systems using Python, C++, time-series analysis, and performance optimization techniques for autonomous drone delivery.",
+      description: "Led avionics hardware reliability test campaigns and developed automated test systems using Python,C++, and performance optimization techniques for autonomous drone delivery.",
       img1_1: "/zip1.jpeg",
       img1_2: "/zip2.jpeg",
       img1_3: "/zip3.jpeg",
